@@ -1,0 +1,254 @@
+/* ---- CyberCafe ERP · 3D Glass Design System ---- */
+:root {
+  --indigo: #4f46e5;
+  --fuchsia: #d946ef;
+}
+* { font-family: 'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif; }
+
+/* Aurora gradient background */
+.bg-aurora {
+  background:
+    radial-gradient(1200px 600px at 8% -10%, #c7d2fe 0%, transparent 55%),
+    radial-gradient(900px 500px at 110% 0%, #fbcfe8 0%, transparent 55%),
+    radial-gradient(900px 600px at 50% 120%, #a7f3d0 0%, transparent 55%),
+    #f6f7fb;
+  background-attachment: fixed;
+}
+
+/* Animated floating orbs in the background */
+.orbs { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+.orbs span {
+  position: absolute; border-radius: 9999px; filter: blur(60px); opacity: .55;
+  animation: float 18s ease-in-out infinite;
+}
+.orbs span:nth-child(1) { width: 380px; height: 380px; background: #818cf8; top: -80px; left: -100px; }
+.orbs span:nth-child(2) { width: 320px; height: 320px; background: #f472b6; top: 40%; right: -120px; animation-delay: -6s; }
+.orbs span:nth-child(3) { width: 360px; height: 360px; background: #34d399; bottom: -120px; left: 30%; animation-delay: -12s; }
+@keyframes float {
+  0%,100% { transform: translateY(0) translateX(0); }
+  50%     { transform: translateY(-40px) translateX(20px); }
+}
+
+/* Glassmorphism */
+.glass {
+  background: rgba(255,255,255,0.72);
+  backdrop-filter: blur(16px) saturate(140%);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+}
+.glass-card {
+  background: rgba(255,255,255,0.82);
+  backdrop-filter: blur(18px) saturate(150%);
+  border: 1px solid rgba(255,255,255,0.7);
+  border-radius: 1.25rem;
+  box-shadow:
+    0 1px 0 rgba(255,255,255,0.9) inset,
+    0 30px 60px -25px rgba(79,70,229,0.30),
+    0 18px 36px -20px rgba(2, 6, 23, 0.20);
+}
+
+/* 3D depth card with tilt on hover */
+.card-3d {
+  background: rgba(255,255,255,0.85);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(255,255,255,0.7);
+  border-radius: 1.25rem;
+  box-shadow:
+    0 1px 0 rgba(255,255,255,0.9) inset,
+    0 30px 60px -25px rgba(79,70,229,0.35),
+    0 18px 36px -18px rgba(2, 6, 23, 0.22);
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+.card-3d:hover {
+  transform: translateY(-4px) rotateX(1.5deg);
+  box-shadow:
+    0 1px 0 rgba(255,255,255,0.9) inset,
+    0 40px 80px -25px rgba(79,70,229,0.45),
+    0 25px 50px -20px rgba(2, 6, 23, 0.28);
+}
+
+/* Stat cards with gradient accent bar */
+.stat {
+  position: relative; overflow: hidden;
+  background: rgba(255,255,255,0.85);
+  border: 1px solid rgba(255,255,255,0.7);
+  border-radius: 1.25rem; padding: 1.1rem 1.2rem;
+  box-shadow: 0 20px 40px -22px rgba(79,70,229,0.30), 0 10px 22px -12px rgba(0,0,0,.12);
+  transition: transform .2s ease;
+}
+.stat:hover { transform: translateY(-3px); }
+.stat::before {
+  content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 5px;
+  background: linear-gradient(180deg, var(--indigo), var(--fuchsia));
+}
+
+/* Buttons — 3D push effect */
+.btn-3d {
+  display: inline-flex; align-items: center; justify-content: center; gap: .4rem;
+  padding: .65rem 1.1rem; border-radius: .8rem; color: white; font-weight: 600;
+  background: linear-gradient(180deg, #6366f1, #4f46e5);
+  box-shadow: 0 8px 0 -3px #3730a3, 0 18px 26px -10px rgba(79,70,229,.55);
+  transition: transform .12s ease, box-shadow .12s ease, filter .12s ease;
+}
+.btn-3d:hover { filter: brightness(1.05); }
+.btn-3d:active { transform: translateY(4px); box-shadow: 0 4px 0 -3px #3730a3, 0 8px 14px -6px rgba(79,70,229,.55); }
+.btn-3d.success { background: linear-gradient(180deg, #34d399, #059669); box-shadow: 0 8px 0 -3px #047857, 0 18px 26px -10px rgba(5,150,105,.55); }
+.btn-3d.success:active { box-shadow: 0 4px 0 -3px #047857, 0 8px 14px -6px rgba(5,150,105,.55); }
+.btn-3d.rose { background: linear-gradient(180deg, #fb7185, #e11d48); box-shadow: 0 8px 0 -3px #9f1239, 0 18px 26px -10px rgba(225,29,72,.5); }
+
+.btn-ghost {
+  padding: .55rem .95rem; border-radius: .75rem;
+  background: rgba(255,255,255,.7); border: 1px solid rgba(15,23,42,.08);
+  font-weight: 600; color: #334155; transition: background .15s;
+}
+.btn-ghost:hover { background: white; }
+
+.nav-link {
+  padding: .55rem .8rem; border-radius: .65rem; font-weight: 600; color: #475569;
+  transition: color .15s, background .15s;
+}
+.nav-link:hover { color: #4f46e5; background: rgba(255,255,255,.7); }
+
+/* Form inputs */
+.field { display: block; margin-bottom: .9rem; }
+.field > label { display: block; font-size: .8rem; font-weight: 600; color: #475569; margin-bottom: .35rem; letter-spacing: .01em; }
+.input, input[type="text"], input[type="email"], input[type="password"], input[type="number"], select, textarea {
+  width: 100%; padding: .7rem .9rem; border-radius: .75rem;
+  border: 1px solid #e2e8f0; background: rgba(255,255,255,.85);
+  font-size: .95rem; color: #0f172a;
+  transition: border-color .15s, box-shadow .15s, background .15s;
+}
+.input:focus, input:focus, select:focus, textarea:focus {
+  outline: none; border-color: #6366f1; background: white;
+  box-shadow: 0 0 0 4px rgba(99,102,241,.18);
+}
+
+/* Tables */
+.table-3d { width: 100%; border-collapse: separate; border-spacing: 0; font-size: .9rem; }
+.table-3d thead th {
+  text-align: left; padding: .85rem 1rem; font-weight: 700; font-size: .75rem;
+  text-transform: uppercase; letter-spacing: .05em; color: #475569;
+  background: linear-gradient(180deg, #f8fafc, #eef2ff);
+  border-bottom: 1px solid #e2e8f0;
+}
+.table-3d tbody td { padding: .85rem 1rem; border-bottom: 1px solid #eef2f7; }
+.table-3d tbody tr { transition: background .12s; }
+.table-3d tbody tr:hover { background: rgba(99,102,241,.04); }
+
+/* Pills */
+.pill { display: inline-flex; align-items: center; padding: .15rem .55rem; font-size: .7rem; font-weight: 700; border-radius: 9999px; }
+.pill-green { background: #d1fae5; color: #065f46; }
+.pill-amber { background: #fef3c7; color: #92400e; }
+.pill-blue  { background: #dbeafe; color: #1e40af; }
+.pill-rose  { background: #fee2e2; color: #9f1d24; }
+
+/* Section headings */
+.h-display {
+  font-weight: 800; letter-spacing: -0.02em;
+  background: linear-gradient(180deg, #0f172a, #334155);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.h-gradient {
+  background: linear-gradient(90deg, #4f46e5, #d946ef);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+
+/* Floating animation utility */
+.float-slow { animation: float 8s ease-in-out infinite; }
+
+/* =============================================================
+   ✦ "World-best" 3D upgrades — added by handoff revamp
+   Subtle parallax tilt, neon ring, animated gradients,
+   document tiles, hero spotlight & shimmering CTA.
+   ============================================================= */
+
+/* Animated multi-stop gradient text */
+.h-gradient {
+  background: linear-gradient(90deg,#4f46e5,#d946ef,#f59e0b,#10b981,#4f46e5);
+  background-size: 300% 100%;
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  animation: gradientShift 9s ease infinite;
+}
+@keyframes gradientShift { 0%{background-position:0% 50%} 50%{background-position:100% 50%} 100%{background-position:0% 50%} }
+
+/* Tilt — JS toggles --rx / --ry CSS vars */
+.tilt {
+  transform-style: preserve-3d;
+  transform: perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));
+  transition: transform .12s ease-out;
+  will-change: transform;
+}
+
+/* Shimmering CTA highlight on the 3D buttons */
+.btn-3d { position: relative; overflow: hidden; }
+.btn-3d::after {
+  content:''; position:absolute; inset:0;
+  background: linear-gradient(120deg, transparent 30%, rgba(255,255,255,.55) 50%, transparent 70%);
+  transform: translateX(-120%);
+  transition: transform .8s ease;
+}
+.btn-3d:hover::after { transform: translateX(120%); }
+
+/* Stat cards: add tiny 3D rim light */
+.stat::after {
+  content:''; position:absolute; right:-20px; top:-20px; width:80px; height:80px;
+  background: radial-gradient(circle, rgba(99,102,241,.25), transparent 70%);
+  border-radius: 50%;
+}
+
+/* Document tiles (customer view) */
+.doc-tile {
+  background: rgba(255,255,255,.92);
+  border: 1px solid rgba(99,102,241,.12);
+  border-radius: 1rem;
+  overflow: hidden;
+  box-shadow: 0 14px 30px -18px rgba(79,70,229,.35), 0 6px 14px -8px rgba(2,6,23,.18);
+  transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+}
+.doc-tile:hover {
+  transform: translateY(-4px) scale(1.01);
+  border-color: rgba(99,102,241,.45);
+  box-shadow: 0 22px 44px -18px rgba(79,70,229,.55), 0 10px 22px -10px rgba(2,6,23,.25);
+}
+.doc-thumb {
+  aspect-ratio: 4/3; background:
+    linear-gradient(135deg,#eef2ff,#fce7f3);
+  display:flex; align-items:center; justify-content:center; overflow:hidden;
+}
+.doc-thumb img { width:100%; height:100%; object-fit:cover; }
+.doc-thumb-file { flex-direction: column; color:#475569; }
+
+/* Smoother orbs — make them feel more alive */
+.orbs span {
+  mix-blend-mode: multiply;
+  animation: float 14s ease-in-out infinite, hue 22s linear infinite;
+}
+@keyframes hue { 0%{filter:hue-rotate(0deg) blur(60px)} 100%{filter:hue-rotate(360deg) blur(60px)} }
+
+/* Section reveal on scroll */
+.reveal { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s ease; }
+.reveal.in  { opacity: 1; transform: none; }
+
+/* ---- Polish add-ons (v2) ---- */
+.h-shine {
+  background: linear-gradient(110deg, #4f46e5 0%, #d946ef 30%, #f59e0b 50%, #d946ef 70%, #4f46e5 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shine 6s linear infinite;
+  display: inline-block;
+}
+@keyframes shine { to { background-position: 200% center; } }
+
+.shadow-glow {
+  box-shadow:
+    0 20px 45px -15px rgba(79,70,229,.55),
+    0 12px 30px -12px rgba(217,70,239,.45),
+    0 0 0 1px rgba(255,255,255,.6) inset;
+}
+
+@keyframes pulse-soft { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-2px); } }
+.animate-pulse-soft { animation: pulse-soft 3s ease-in-out infinite; }
+
+details[open] summary span { transform: rotate(45deg); transition: transform .2s; }
+details summary span { display: inline-block; transition: transform .2s; }

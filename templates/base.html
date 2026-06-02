@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>{% block title %}CyberCafe ERP{% endblock %}</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}"/>
+</head>
+<body class="bg-aurora text-slate-800 min-h-screen flex flex-col">
+<div class="orbs" aria-hidden="true"><span></span><span></span><span></span></div>
+
+{% if not hide_nav %}
+<nav class="sticky top-0 z-30 glass border-b border-white/40">
+  <div class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between">
+    <a href="{{ url_for('public.home') }}" class="flex items-center gap-2 group">
+      <span class="h-9 w-9 grid place-items-center rounded-xl bg-gradient-to-br from-indigo-500 to-fuchsia-500 text-white font-black shadow-lg group-hover:scale-105 transition">C</span>
+      <span class="text-lg font-extrabold tracking-tight bg-gradient-to-r from-indigo-600 to-fuchsia-600 bg-clip-text text-transparent">CyberCafe ERP</span>
+    </a>
+    <div class="flex items-center gap-1 text-sm">
+      {% if current_user.is_authenticated and not current_user.is_admin %}
+        <a href="{{ url_for('dashboard.index') }}" class="nav-link">Dashboard</a>
+        <a href="{{ url_for('customer.list_customers') }}" class="nav-link">Customers</a>
+        <a href="{{ url_for('service.list_services') }}" class="nav-link">Services</a>
+        <a href="{{ url_for('payment.list_payments') }}" class="nav-link">Payments</a>
+        <a href="{{ url_for('auth.logout') }}" class="ml-2 btn-ghost">Logout</a>
+      {% else %}
+        <a href="{{ url_for('auth.login') }}" class="nav-link">Login</a>
+        <a href="{{ url_for('auth.register') }}" class="ml-2 btn-3d">Get Started</a>
+      {% endif %}
+    </div>
+  </div>
+</nav>
+{% endif %}
+
+<main class="flex-1 relative z-10">
+  <div class="max-w-7xl mx-auto px-4 py-8">
+    {% with msgs = get_flashed_messages(with_categories=true) %}
+      {% for cat, m in msgs %}
+        <div class="mb-3 px-4 py-2 rounded-xl text-sm shadow-sm border
+          {% if cat=='danger' %}bg-rose-50 border-rose-200 text-rose-800
+          {% elif cat=='success' %}bg-emerald-50 border-emerald-200 text-emerald-800
+          {% elif cat=='warning' %}bg-amber-50 border-amber-200 text-amber-800
+          {% else %}bg-sky-50 border-sky-200 text-sky-800{% endif %}">{{ m }}</div>
+      {% endfor %}
+    {% endwith %}
+    {% block content %}{% endblock %}
+  </div>
+</main>
+
+<footer class="relative z-10 mt-10 border-t border-white/40 glass">
+  <div class="max-w-7xl mx-auto px-4 py-5 text-xs text-slate-500 flex flex-wrap gap-2 justify-between">
+    <span>© 2025 CyberCafe ERP — Built for Indian cyber cafes</span>
+    <span>Made with ❤️ &amp; Flask</span>
+  </div>
+</footer>
+<script>
+  // Parallax tilt on .tilt cards (mouse-follow)
+  document.addEventListener('mousemove', (e) => {
+    document.querySelectorAll('.tilt').forEach(el => {
+      const r = el.getBoundingClientRect();
+      if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) {
+        el.style.setProperty('--rx','0deg'); el.style.setProperty('--ry','0deg'); return;
+      }
+      const px = (e.clientX - r.left) / r.width - .5;
+      const py = (e.clientY - r.top) / r.height - .5;
+      el.style.setProperty('--ry', (px * 6).toFixed(2) + 'deg');
+      el.style.setProperty('--rx', (-py * 6).toFixed(2) + 'deg');
+    });
+  });
+  // Reveal-on-scroll
+  const io = new IntersectionObserver((es) => es.forEach(e => e.isIntersecting && e.target.classList.add('in')), {threshold:.08});
+  document.querySelectorAll('.card-3d, .stat, .doc-tile').forEach(el => { el.classList.add('reveal'); io.observe(el); });
+</script>
+</body>
+</html>

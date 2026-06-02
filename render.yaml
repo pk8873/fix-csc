@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: cybercafe-erp
+    env: python
+    plan: free
+    region: oregon
+    buildCommand: "pip install -r requirements.txt"
+    startCommand: "gunicorn app:app"
+    envVars:
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DATABASE_URL
+        value: postgresql://arcade_hub_db_005a_user:1eFI2CcvxvhXrdzMiTh8y9Ap2l8jdhIo@dpg-d876pqt7vvec738o5r10-a.oregon-postgres.render.com/arcade_hub_db_005a
+      - key: ADMIN_EMAIL
+        value: admin@cybercafe.local
+      - key: ADMIN_PASSWORD
+        value: Admin@12345
+      - key: PYTHON_VERSION
+        value: 3.12.7

@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+{% block title %}Receive Documents · {{ c.full_name }}{% endblock %}
+{% block content %}
+<div class="grid lg:grid-cols-2 gap-6">
+  <div class="glass card-3d rounded-3xl p-6">
+    <h1 class="text-2xl font-extrabold text-slate-900">Receive documents from <span class="text-indigo-600">{{ c.full_name }}</span></h1>
+    <p class="text-sm text-slate-600 mt-1">Ask the customer to scan this QR with their phone camera. Every file is auto-downloaded to <b>your device</b> <i>and</i> saved to this customer's profile, so you can re-open <b>{{ c.full_name }}</b> later and find every document right there.</p>
+
+    <div class="mt-6 flex flex-col items-center">
+      <div class="rounded-2xl bg-white p-4 shadow-xl ring-1 ring-slate-200">
+        <img src="{{ qr_url }}" alt="QR" class="w-64 h-64"/>
+      </div>
+      <div class="mt-3 text-xs text-slate-500 break-all max-w-xs text-center">{{ upload_url }}</div>
+      <button onclick="navigator.clipboard.writeText('{{ upload_url }}'); this.textContent='Copied!'"
+              class="mt-2 text-xs text-indigo-600 hover:underline">Copy link</button>
+    </div>
+
+    <div class="mt-6 flex gap-2">
+      <a href="{{ url_for('customer.view', cid=c.id) }}" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-sm">Back</a>
+      <button id="endBtn" class="px-4 py-2 rounded-xl bg-rose-50 text-rose-700 hover:bg-rose-100 text-sm">End session</button>
+    </div>
+  </div>
+
+  <div class="glass card-3d rounded-3xl p-6">
+    <div class="flex items-center justify-between">
+      <h2 class="font-bold text-lg">Incoming files</h2>
+      <span id="dot" class="inline-flex items-center gap-2 text-xs text-emerald-600">
+        <span class="h-2 w-2 rounded-full bg-emerald-500 animate-pulse"></span> Waiting…
+      </span>
+    </div>
+    <ul id="received" class="mt-4 space-y-2 text-sm"></ul>
+    <p id="empty" class="text-slate-400 text-sm mt-4">No files yet. They will appear and download here automatically.</p>
+  </div>
+</div>
+
+<script>
+const token = "{{ token }}";
+const cid = {{ c.id }};
+const list = document.getElementById('received');
+const empty = document.getElementById('empty');
+
+async function poll() {
+  try {
+    const r = await fetch(`/customers/${cid}/handoff/${token}/poll`);
+    if (!r.ok) { document.getElementById('dot').innerHTML = '<span class="h-2 w-2 rounded-full bg-rose-500"></span> Session expired'; return; }
+    const j = await r.json();
+    for (const f of (j.files || [])) {
+      empty.classList.add('hidden');
+      // Trigger download to operator's device
+      const blob = b64ToBlob(f.data_b64, f.mime);
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = `{{ c.full_name|replace(' ','_') }}_` + f.name; a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 5000);
+
+      const li = document.createElement('li');
+      li.className = 'flex items-center justify-between bg-white/80 border rounded-xl px-3 py-2';
+      const ts = new Date().toLocaleTimeString();
+      li.innerHTML = `<span class="truncate">📥 ${f.name} <span class="text-xs text-slate-400">${(f.size/1024).toFixed(0)} KB · ${ts}</span></span>
+                      <a class="text-indigo-600 text-xs" href="${url}" download="${f.name}">Save again</a>`;
+      list.prepend(li);
+    }
+  } catch (e) {}
+  setTimeout(poll, 2000);
+}
+function b64ToBlob(b64, mime) {
+  const bin = atob(b64); const len = bin.length; const u8 = new Uint8Array(len);
+  for (let i=0;i<len;i++) u8[i] = bin.charCodeAt(i);
+  return new Blob([u8], { type: mime });
+}
+document.getElementById('endBtn').onclick = async () => {
+  await fetch(`/customers/${cid}/handoff/${token}/end`, {method:'POST'});
+  window.location = "{{ url_for('customer.view', cid=c.id) }}";
+};
+poll();
+</script>
+{% endblock %}
